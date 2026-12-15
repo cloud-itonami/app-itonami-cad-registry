@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cad-registry-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCadRegistry",
+  "ontologySha256": "c7bd6f326af8dc937417eea7632b67665d6fbf355487fe69fad5c7d1c72e364f",
+  "ontologyMetadataSha256": "b9217b404e6a5f3d920d283c964af6d470e6fe87814724313b022c379d3d7053",
+  "sdkTreeSha256": "3cfb18f16b150ffc85273704f209d0e554aa2c15b6c612d85381c8224c4d58a0",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "9b6f25e7cc55690e551fcb7dbea642ceee6285df804d2e9399548ae80547839c"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "9b4b4f48349bdf1a7e76866e615e92cba7d9038009ecbdda51bd6aa8d47a8e4c"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "020b23fff63bde97210ae36420f3c6eac014ac0e9af04092af4c8245f8ed6fa0"
+    },
+    {
+      "path": "sdk/ontology/actions/archiveModel.ts",
+      "sha256": "c4d981b3a38179bac252b471a9c8ec1e7aa66ced60d3f368c13cdd2fd54b9c9f"
+    },
+    {
+      "path": "sdk/ontology/actions/commitRevision.ts",
+      "sha256": "8c0396d665263e02f99da9e1ce09be0089d31263bcaa0d5ef3e428b823a38ccc"
+    },
+    {
+      "path": "sdk/ontology/actions/indexRegistryEntry.ts",
+      "sha256": "9e3bce18be96985df84cdd9d599cebf17b2444bf35d1e1071d1033a364bfa12d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerNewModel.ts",
+      "sha256": "41bb911cf13ffa6b1d76e770a668c3c82ddc648f1657cd92f03d2d4932bdb8b3"
+    },
+    {
+      "path": "sdk/ontology/actions/resolveReviewComment.ts",
+      "sha256": "3746fc04cd6218563880f175aaf2ade393d46a070489839f7e573cf92c3c16d0"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "d83a6eee85f559e8aa0b352b8371a26502a73da20fb8d25a680f4560b329b4b0"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e08a9e756f8e213fe487d8b6376a0ffd49180615760260315b64065ad998bf53"
+    },
+    {
+      "path": "sdk/ontology/objects/Model.ts",
+      "sha256": "96e229c729e7d90aea525c16167b1b2649a44989527bc44d48226e3059f90a74"
+    },
+    {
+      "path": "sdk/ontology/objects/RegistryEntry.ts",
+      "sha256": "4ee77269f1f3af5c4740887b1bd4fce11b31a2061a161b10bb6b04ca32870a9b"
+    },
+    {
+      "path": "sdk/ontology/objects/Representation.ts",
+      "sha256": "e0e1ab8b5a8dc601e9c8f34d6271df7c13ed95b70bb226334a912287a83d5235"
+    },
+    {
+      "path": "sdk/ontology/objects/ReviewComment.ts",
+      "sha256": "eccdf618e05d768aa02cf34ad96ce2709578ae5f46a07b03d35ca4f8958bf6fd"
+    },
+    {
+      "path": "sdk/ontology/objects/Revision.ts",
+      "sha256": "b5bc5af7947c80848e1114ff1a5f9c559ec4792ae4f4afa18d5f1041aff7662f"
+    },
+    {
+      "path": "sdk/ontology/objects/Workspace.ts",
+      "sha256": "89edf84a8b391b8a99866ade38217012fee3591aa3664ef9582790faf0b3eea4"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
