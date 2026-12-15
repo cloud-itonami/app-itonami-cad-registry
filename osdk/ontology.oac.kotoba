@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cad-registry
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.cadregistry.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cad-registry")
+  (:iri-base "https://itonami.cloud/ns/cad-registry#")
+
+  (class :cad-registry/Workspace
+    (:extends [:kotoba/Resource])
+    (:implements [:cad-registry/DomainGovernedArtifact])
+    (:primary-key :cad-registry/entityId)
+    (:required [:cad-registry/entityId :cad-registry/workspaceName :cad-registry/ownerDid :cad-registry/isActive])
+    (:invariant "A workspace must remain active for any model to accept new revisions.")
+    (:meaning "governs"))
+
+  (class :cad-registry/Model
+    (:extends [:kotoba/Resource])
+    (:implements [:cad-registry/DomainGovernedArtifact])
+    (:primary-key :cad-registry/entityId)
+    (:required [:cad-registry/entityId :cad-registry/modelName :cad-registry/geometryCid :cad-registry/format :cad-registry/isArchived])
+    (:invariant "Every revision must have exactly one parent revision, and at most one head revision per model.")
+    (:meaning "governs"))
+
+  (class :cad-registry/Revision
+    (:extends [:kotoba/Resource])
+    (:implements [:cad-registry/DomainGovernedArtifact])
+    (:primary-key :cad-registry/entityId)
+    (:required [:cad-registry/entityId :cad-registry/revisionLabel :cad-registry/parentRevisionId :cad-registry/geometryCid :cad-registry/committedAt :cad-registry/isHead])
+    (:invariant "A review comment must be anchored to a specific revision and cannot be moved to another revision.")
+    (:meaning "governs"))
+
+  (class :cad-registry/Representation
+    (:extends [:kotoba/Resource])
+    (:implements [:cad-registry/DomainGovernedArtifact])
+    (:primary-key :cad-registry/entityId)
+    (:required [:cad-registry/entityId :cad-registry/representationType :cad-registry/sourceRevisionId :cad-registry/producedAt :cad-registry/isStale])
+    (:invariant "Geometry bytes must never be stored in the registry; only CID references are permitted.")
+    (:meaning "governs"))
+
+  (class :cad-registry/ReviewComment
+    (:extends [:kotoba/Resource])
+    (:implements [:cad-registry/DomainGovernedArtifact])
+    (:primary-key :cad-registry/entityId)
+    (:required [:cad-registry/entityId :cad-registry/anchorRevisionId :cad-registry/anchorPosition :cad-registry/commentBody :cad-registry/postedAt :cad-registry/isResolved])
+    (:invariant "Every model and revision must have a corresponding registry entry with a non-orphaned coverage status.")
+    (:meaning "governs"))
+
+  (class :cad-registry/RegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:cad-registry/DomainGovernedArtifact])
+    (:primary-key :cad-registry/entityId)
+    (:required [:cad-registry/entityId :cad-registry/collectionName :cad-registry/recordCid :cad-registry/indexedAt :cad-registry/coverageStatus])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An AT PDS record entry in the registry, tracking coverage and indexing state for models and revisions."))
+
+  (relation :cad-registry/workspaceContainsModels
+    (:from :cad-registry/Workspace)
+    (:to :cad-registry/Model)
+    (:foreign-key :cad-registry/entityId))
+
+  (relation :cad-registry/modelHasRevisions
+    (:from :cad-registry/Model)
+    (:to :cad-registry/Revision)
+    (:foreign-key :cad-registry/entityId))
+
+  (relation :cad-registry/revisionHasRepresentations
+    (:from :cad-registry/Revision)
+    (:to :cad-registry/Representation)
+    (:foreign-key :cad-registry/entityId))
+
+  (relation :cad-registry/revisionHasComments
+    (:from :cad-registry/Revision)
+    (:to :cad-registry/ReviewComment)
+    (:foreign-key :cad-registry/entityId))
+
+  (relation :cad-registry/registryEntryTracksModel
+    (:from :cad-registry/RegistryEntry)
+    (:to :cad-registry/Model)
+    (:foreign-key :cad-registry/entityId))
+
+  (action :cad-registry/register-new-model
+    (:target :cad-registry/Model)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new CAD model within a workspace, referencing geometry by CID."))
+
+  (action :cad-registry/commit-revision
+    (:target :cad-registry/Revision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commits a new revision to the lineage, updating the head pointer."))
+
+  (action :cad-registry/resolve-review-comment
+    (:target :cad-registry/ReviewComment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a review comment thread as resolved."))
+
+  (action :cad-registry/index-registry-entry
+    (:target :cad-registry/RegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates or updates a registry entry for an AT PDS record, tracking coverage status."))
+
+  (action :cad-registry/archive-model
+    (:target :cad-registry/Model)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archives a model, preventing further revisions from being committed."))
+
+)
