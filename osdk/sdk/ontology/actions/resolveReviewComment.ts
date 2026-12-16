@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace resolveReviewComment {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    anchorPosition: {
-      displayName: 'AnchorPosition';
+    anchorCid: {
+      displayName: 'AnchorCid';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    anchorRevisionId: {
-      displayName: 'AnchorRevisionId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     commentBody: {
@@ -65,11 +65,23 @@ export namespace resolveReviewComment {
       nullable: true;
       type: 'boolean';
     };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     postedAt: {
       displayName: 'PostedAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,12 @@ export namespace resolveReviewComment {
   };
 
   /**
-   * Marks a review comment thread as resolved.
+   * Marks a review comment as resolved after the anchored issue has been addressed.
    */
   export interface Params {
-    readonly anchorPosition: ActionParam.PrimitiveType<'string'>;
+    readonly anchorCid: ActionParam.PrimitiveType<'string'>;
 
-    readonly anchorRevisionId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly commentBody: ActionParam.PrimitiveType<'string'>;
 
@@ -107,7 +119,11 @@ export namespace resolveReviewComment {
 
     readonly isResolved?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly postedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly postedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace resolveReviewComment {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Marks a review comment thread as resolved.
+     * Marks a review comment as resolved after the anchored issue has been addressed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: resolveReviewComment.Params,
@@ -132,14 +148,14 @@ export namespace resolveReviewComment {
 }
 
 /**
- * Marks a review comment thread as resolved.
+ * Marks a review comment as resolved after the anchored issue has been addressed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} anchorPosition
- * @param {ActionParam.PrimitiveType<"string">} anchorRevisionId
+ * @param {ActionParam.PrimitiveType<"string">} anchorCid
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} commentBody
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -147,14 +163,16 @@ export namespace resolveReviewComment {
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isResolved]
- * @param {ActionParam.PrimitiveType<"timestamp">} [postedAt]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} postedAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface resolveReviewComment extends ActionDefinition<resolveReviewComment.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'resolveReviewComment';
-    description: 'Marks a review comment thread as resolved.';
+    description: 'Marks a review comment as resolved after the anchored issue has been addressed.';
     displayName: 'Resolve Review Comment';
     modifiedEntities: {
       ReviewComment: {

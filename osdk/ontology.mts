@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-cad-registry under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objWorkspace = defineObject({
   apiName: "Workspace",
   displayName: "Workspace",
   pluralDisplayName: "Workspaces",
-  description: "Top-level grouping container that holds models and their revision lineage.",
+  description: "Top-level container grouping models and revisions under a single authoring context.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,10 +137,13 @@ export const objWorkspace = defineObject({
     workspaceName: str(),
     ownerDid: str(),
     isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -106,20 +153,24 @@ export const objModel = defineObject({
   apiName: "Model",
   displayName: "Model",
   pluralDisplayName: "Models",
-  description: "A CAD model entity within a workspace, referencing geometry via CID rather than embedding bytes.",
+  description: "A CAD model entity that aggregates revisions and is referenced by CID rather than raw geometry bytes.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     modelName: str(),
-    geometryCid: str(),
+    cid: str(),
     format: str(),
+    registeredAt: ts(),
     isArchived: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -129,7 +180,7 @@ export const objRevision = defineObject({
   apiName: "Revision",
   displayName: "Revision",
   pluralDisplayName: "Revisions",
-  description: "A specific revision of a model, forming part of the revision lineage tracked by the registry.",
+  description: "An immutable point-in-time snapshot of a model with lineage tracking.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -137,13 +188,14 @@ export const objRevision = defineObject({
     entityId: str(),
     revisionLabel: str(),
     parentRevisionId: str(),
-    geometryCid: str(),
     committedAt: ts(),
-    isHead: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -153,20 +205,23 @@ export const objRepresentation = defineObject({
   apiName: "Representation",
   displayName: "Representation",
   pluralDisplayName: "Representations",
-  description: "A derived visual or analytical representation of a revision, produced by the CAD job pipeline.",
+  description: "A derived visual or tessellated representation produced from a revision by the CAD job pipeline.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     representationType: str(),
-    sourceRevisionId: str(),
-    producedAt: ts(),
-    isStale: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    wasmModuleRef: str(),
+    generatedAt: ts(),
+    isReady: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,21 +231,23 @@ export const objReviewComment = defineObject({
   apiName: "ReviewComment",
   displayName: "Review Comment",
   pluralDisplayName: "Review Comments",
-  description: "An anchored comment attached to a specific revision, forming the review thread for design feedback.",
+  description: "An anchored comment on a model revision used for design review workflows.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    anchorRevisionId: str(),
-    anchorPosition: str(),
+    anchorCid: str(),
     commentBody: str(),
     postedAt: ts(),
     isResolved: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,27 +257,30 @@ export const objRegistryEntry = defineObject({
   apiName: "RegistryEntry",
   displayName: "Registry Entry",
   pluralDisplayName: "Registry Entrys",
-  description: "An AT PDS record entry in the registry, tracking coverage and indexing state for models and revisions.",
+  description: "An index entry in the AT PDS collection that maps a model to its canonical registry record.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    collectionName: str(),
-    recordCid: str(),
+    collectionUri: str(),
     indexedAt: ts(),
-    coverageStatus: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    coverageScore: dbl(),
+    isIndexed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkWorkspaceContainsModels = defineLink({
-  apiName: "workspaceContainsModels",
+export const linkWorkspaceContainsModel = defineLink({
+  apiName: "workspaceContainsModel",
   one: {
     object: objWorkspace,
     metadata: {
@@ -242,8 +302,8 @@ export const linkWorkspaceContainsModels = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkModelHasRevisions = defineLink({
-  apiName: "modelHasRevisions",
+export const linkModelHasRevision = defineLink({
+  apiName: "modelHasRevision",
   one: {
     object: objModel,
     metadata: {
@@ -265,8 +325,8 @@ export const linkModelHasRevisions = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRevisionHasRepresentations = defineLink({
-  apiName: "revisionHasRepresentations",
+export const linkRevisionProducesRepresentation = defineLink({
+  apiName: "revisionProducesRepresentation",
   one: {
     object: objRevision,
     metadata: {
@@ -288,8 +348,8 @@ export const linkRevisionHasRepresentations = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRevisionHasComments = defineLink({
-  apiName: "revisionHasComments",
+export const linkRevisionReceivesComment = defineLink({
+  apiName: "revisionReceivesComment",
   one: {
     object: objRevision,
     metadata: {
@@ -311,39 +371,85 @@ export const linkRevisionHasComments = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistryEntryTracksModel = defineLink({
-  apiName: "registryEntryTracksModel",
+export const linkModelIndexedByEntry = defineLink({
+  apiName: "modelIndexedByEntry",
   one: {
-    object: objRegistryEntry,
+    object: objModel,
     metadata: {
-      apiName: "trackedModels",
-      displayName: "trackedModels",
-      pluralDisplayName: "trackedModels",
+      apiName: "registryEntries",
+      displayName: "registryEntries",
+      pluralDisplayName: "registryEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objModel,
+    object: objRegistryEntry,
     metadata: {
-      apiName: "registryEntry",
-      displayName: "registryEntry",
-      pluralDisplayName: "registryEntry",
+      apiName: "model",
+      displayName: "model",
+      pluralDisplayName: "model",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "cadRegistryToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "cadRegistryGovernedRecords",
+      displayName: "cadRegistryGovernedRecords",
+      pluralDisplayName: "cadRegistryGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWorkspace,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "cadRegistryToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "cadRegistryDomainItems",
+      displayName: "cadRegistryDomainItems",
+      pluralDisplayName: "cadRegistryDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objWorkspace,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionRegisterNewModel = defineCreateObjectAction({
   objectType: objModel,
   apiName: "register-new-model",
   displayName: "Register New Model",
-  description: "Registers a new CAD model within a workspace, referencing geometry by CID.",
+  description: "Registers a new CAD model in the registry with a CID reference to geometry stored externally.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     modelName: reqStr(),
-    geometryCid: reqStr(),
+    cid: reqStr(),
     format: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -357,51 +463,13 @@ export const actionCommitRevision = defineCreateObjectAction({
   objectType: objRevision,
   apiName: "commit-revision",
   displayName: "Commit Revision",
-  description: "Commits a new revision to the lineage, updating the head pointer.",
+  description: "Commits a new immutable revision snapshot for a model, computing the validation digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     revisionLabel: reqStr(),
     parentRevisionId: reqStr(),
-    geometryCid: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionResolveReviewComment = defineCreateObjectAction({
-  objectType: objReviewComment,
-  apiName: "resolve-review-comment",
-  displayName: "Resolve Review Comment",
-  description: "Marks a review comment thread as resolved.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    anchorRevisionId: reqStr(),
-    anchorPosition: reqStr(),
-    commentBody: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionIndexRegistryEntry = defineCreateObjectAction({
-  objectType: objRegistryEntry,
-  apiName: "index-registry-entry",
-  displayName: "Index Registry Entry",
-  description: "Creates or updates a registry entry for an AT PDS record, tracking coverage status.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    collectionName: reqStr(),
-    recordCid: reqStr(),
-    indexedAt: reqTs(),
+    committedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -414,13 +482,51 @@ export const actionArchiveModel = defineCreateObjectAction({
   objectType: objModel,
   apiName: "archive-model",
   displayName: "Archive Model",
-  description: "Archives a model, preventing further revisions from being committed.",
+  description: "Marks a model as archived, preventing further revisions from being committed.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     modelName: reqStr(),
-    geometryCid: reqStr(),
+    cid: reqStr(),
     format: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionIndexRegistryEntry = defineCreateObjectAction({
+  objectType: objRegistryEntry,
+  apiName: "index-registry-entry",
+  displayName: "Index Registry Entry",
+  description: "Creates or updates an AT PDS registry entry for a model with coverage scoring.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    collectionUri: reqStr(),
+    indexedAt: reqTs(),
+    coverageScore: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionResolveReviewComment = defineCreateObjectAction({
+  objectType: objReviewComment,
+  apiName: "resolve-review-comment",
+  displayName: "Resolve Review Comment",
+  description: "Marks a review comment as resolved after the anchored issue has been addressed.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    anchorCid: reqStr(),
+    commentBody: reqStr(),
+    postedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

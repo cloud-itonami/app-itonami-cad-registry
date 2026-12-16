@@ -11,17 +11,23 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace indexRegistryEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    collectionName: {
-      displayName: 'CollectionName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    collectionUri: {
+      displayName: 'CollectionUri';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    coverageStatus: {
-      displayName: 'CoverageStatus';
+    coverageScore: {
+      displayName: 'CoverageScore';
       multiplicity: false;
-      nullable: true;
-      type: 'string';
+      nullable: false;
+      type: 'double';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -59,10 +65,22 @@ export namespace indexRegistryEntry {
       nullable: false;
       type: 'timestamp';
     };
-    recordCid: {
-      displayName: 'RecordCid';
+    isIndexed: {
+      displayName: 'IsIndexed';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -80,12 +98,14 @@ export namespace indexRegistryEntry {
   };
 
   /**
-   * Creates or updates a registry entry for an AT PDS record, tracking coverage status.
+   * Creates or updates an AT PDS registry entry for a model with coverage scoring.
    */
   export interface Params {
-    readonly collectionName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly coverageStatus?: ActionParam.PrimitiveType<'string'> | null;
+    readonly collectionUri: ActionParam.PrimitiveType<'string'>;
+
+    readonly coverageScore: ActionParam.PrimitiveType<'double'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,7 +119,11 @@ export namespace indexRegistryEntry {
 
     readonly indexedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly recordCid: ActionParam.PrimitiveType<'string'>;
+    readonly isIndexed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace indexRegistryEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates or updates a registry entry for an AT PDS record, tracking coverage status.
+     * Creates or updates an AT PDS registry entry for a model with coverage scoring.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: indexRegistryEntry.Params,
@@ -124,28 +148,31 @@ export namespace indexRegistryEntry {
 }
 
 /**
- * Creates or updates a registry entry for an AT PDS record, tracking coverage status.
+ * Creates or updates an AT PDS registry entry for a model with coverage scoring.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} collectionName
- * @param {ActionParam.PrimitiveType<"string">} [coverageStatus]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} collectionUri
+ * @param {ActionParam.PrimitiveType<"double">} coverageScore
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} indexedAt
- * @param {ActionParam.PrimitiveType<"string">} recordCid
+ * @param {ActionParam.PrimitiveType<"boolean">} [isIndexed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface indexRegistryEntry extends ActionDefinition<indexRegistryEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'indexRegistryEntry';
-    description: 'Creates or updates a registry entry for an AT PDS record, tracking coverage status.';
+    description: 'Creates or updates an AT PDS registry entry for a model with coverage scoring.';
     displayName: 'Index Registry Entry';
     modifiedEntities: {
       RegistryEntry: {

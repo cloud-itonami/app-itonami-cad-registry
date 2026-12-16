@@ -2,7 +2,7 @@
   "actionTypes": {
     "archive-model": {
       "apiName": "archive-model",
-      "description": "Archives a model, preventing further revisions from being committed.",
+      "description": "Marks a model as archived, preventing further revisions from being committed.",
       "displayName": "Archive Model",
       "operations": [
         {
@@ -11,6 +11,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Cid",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -74,15 +92,6 @@
           "required": true,
           "typeClasses": []
         },
-        "geometryCid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GeometryCid",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -136,6 +145,33 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -160,7 +196,7 @@
     },
     "commit-revision": {
       "apiName": "commit-revision",
-      "description": "Commits a new revision to the lineage, updating the head pointer.",
+      "description": "Commits a new immutable revision snapshot for a model, computing the validation digest.",
       "displayName": "Commit Revision",
       "operations": [
         {
@@ -169,13 +205,22 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "committedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "CommittedAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -232,15 +277,6 @@
             }
           }
         },
-        "geometryCid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GeometryCid",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -276,12 +312,12 @@
             }
           }
         },
-        "isHead": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsHead",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -292,6 +328,15 @@
           "description": "",
           "displayName": "ParentRevisionId",
           "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "revisionLabel": {
@@ -327,7 +372,7 @@
     },
     "index-registry-entry": {
       "apiName": "index-registry-entry",
-      "description": "Creates or updates a registry entry for an AT PDS record, tracking coverage status.",
+      "description": "Creates or updates an AT PDS registry entry for a model with coverage scoring.",
       "displayName": "Index Registry Entry",
       "operations": [
         {
@@ -336,22 +381,31 @@
         }
       ],
       "parameters": {
-        "collectionName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CollectionName",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "collectionUri": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CollectionUri",
           "required": true,
           "typeClasses": []
         },
-        "coverageStatus": {
+        "coverageScore": {
           "dataType": {
-            "type": "string"
+            "type": "double"
           },
           "description": "",
-          "displayName": "CoverageStatus",
-          "required": false,
+          "displayName": "CoverageScore",
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -452,13 +506,31 @@
           "required": true,
           "typeClasses": []
         },
-        "recordCid": {
+        "isIndexed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsIndexed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecordCid",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -485,7 +557,7 @@
     },
     "register-new-model": {
       "apiName": "register-new-model",
-      "description": "Registers a new CAD model within a workspace, referencing geometry by CID.",
+      "description": "Registers a new CAD model in the registry with a CID reference to geometry stored externally.",
       "displayName": "Register New Model",
       "operations": [
         {
@@ -494,6 +566,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cid": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Cid",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -557,15 +647,6 @@
           "required": true,
           "typeClasses": []
         },
-        "geometryCid": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GeometryCid",
-          "required": true,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -619,6 +700,33 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -643,7 +751,7 @@
     },
     "resolve-review-comment": {
       "apiName": "resolve-review-comment",
-      "description": "Marks a review comment thread as resolved.",
+      "description": "Marks a review comment as resolved after the anchored issue has been addressed.",
       "displayName": "Resolve Review Comment",
       "operations": [
         {
@@ -652,22 +760,22 @@
         }
       ],
       "parameters": {
-        "anchorPosition": {
+        "anchorCid": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnchorPosition",
+          "displayName": "AnchorCid",
           "required": true,
           "typeClasses": []
         },
-        "anchorRevisionId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AnchorRevisionId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "commentBody": {
@@ -777,12 +885,30 @@
           "required": false,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "postedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "PostedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -811,117 +937,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-cad-registry under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Model": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -934,7 +1052,7 @@
           "cardinality": "ONE",
           "displayName": "workspace",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Workspace.workspace-contains-models.Model",
+          "linkTypeRid": "ri.Workspace.workspace-contains-model.Model",
           "objectTypeApiName": "Workspace",
           "status": "ACTIVE"
         },
@@ -942,16 +1060,15 @@
           "apiName": "revisions",
           "cardinality": "MANY",
           "displayName": "revisions",
-          "linkTypeRid": "ri.Model.model-has-revisions.Revision",
+          "linkTypeRid": "ri.Model.model-has-revision.Revision",
           "objectTypeApiName": "Revision",
           "status": "ACTIVE"
         },
         {
-          "apiName": "registryEntry",
-          "cardinality": "ONE",
-          "displayName": "registryEntry",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RegistryEntry.registry-entry-tracks-model.Model",
+          "apiName": "registryEntries",
+          "cardinality": "MANY",
+          "displayName": "registryEntries",
+          "linkTypeRid": "ri.Model.model-indexed-by-entry.RegistryEntry",
           "objectTypeApiName": "RegistryEntry",
           "status": "ACTIVE"
         }
@@ -960,7 +1077,7 @@
         "aliases": [],
         "apiName": "Model",
         "datasources": [],
-        "description": "A CAD model entity within a workspace, referencing geometry via CID rather than embedding bytes.",
+        "description": "A CAD model entity that aggregates revisions and is referenced by CID rather than raw geometry bytes.",
         "displayName": "Model",
         "icon": {
           "color": "#2D72D2",
@@ -970,6 +1087,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Model.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cid": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Cid",
+            "rid": "ri.Model.cid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1030,18 +1171,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "geometryCid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GeometryCid",
-            "rid": "ri.Model.geometryCid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1072,6 +1201,42 @@
             },
             "displayName": "ModelName",
             "rid": "ri.Model.modelName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Model.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.Model.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Model.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1112,7 +1277,7 @@
     "RegistryEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1121,10 +1286,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "trackedModels",
-          "cardinality": "MANY",
-          "displayName": "trackedModels",
-          "linkTypeRid": "ri.RegistryEntry.registry-entry-tracks-model.Model",
+          "apiName": "model",
+          "cardinality": "ONE",
+          "displayName": "model",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.Model.model-indexed-by-entry.RegistryEntry",
           "objectTypeApiName": "Model",
           "status": "ACTIVE"
         }
@@ -1133,7 +1299,7 @@
         "aliases": [],
         "apiName": "RegistryEntry",
         "datasources": [],
-        "description": "An AT PDS record entry in the registry, tracking coverage and indexing state for models and revisions.",
+        "description": "An index entry in the AT PDS collection that maps a model to its canonical registry record.",
         "displayName": "Registry Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1143,24 +1309,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "collectionName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CollectionName",
-            "rid": "ri.RegistryEntry.collectionName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RegistryEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "coverageStatus": {
+          "collectionUri": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CoverageStatus",
-            "rid": "ri.RegistryEntry.coverageStatus",
+            "displayName": "CollectionUri",
+            "rid": "ri.RegistryEntry.collectionUri",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "coverageScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "CoverageScore",
+            "rid": "ri.RegistryEntry.coverageScore",
             "status": {
               "type": "active"
             },
@@ -1239,12 +1417,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordCid": {
+          "isIndexed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsIndexed",
+            "rid": "ri.RegistryEntry.isIndexed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecordCid",
-            "rid": "ri.RegistryEntry.recordCid",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RegistryEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RegistryEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1285,7 +1487,7 @@
     "Representation": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1298,7 +1500,7 @@
           "cardinality": "ONE",
           "displayName": "revision",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Revision.revision-has-representations.Representation",
+          "linkTypeRid": "ri.Revision.revision-produces-representation.Representation",
           "objectTypeApiName": "Revision",
           "status": "ACTIVE"
         }
@@ -1307,7 +1509,7 @@
         "aliases": [],
         "apiName": "Representation",
         "datasources": [],
-        "description": "A derived visual or analytical representation of a revision, produced by the CAD job pipeline.",
+        "description": "A derived visual or tessellated representation produced from a revision by the CAD job pipeline.",
         "displayName": "Representation",
         "icon": {
           "color": "#2D72D2",
@@ -1317,6 +1519,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Representation.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1365,6 +1579,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "GeneratedAt",
+            "rid": "ri.Representation.generatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1377,24 +1603,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isStale": {
+          "isReady": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsStale",
-            "rid": "ri.Representation.isStale",
+            "displayName": "IsReady",
+            "rid": "ri.Representation.isReady",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "producedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ProducedAt",
-            "rid": "ri.Representation.producedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Representation.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Representation.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1407,18 +1645,6 @@
             },
             "displayName": "RepresentationType",
             "rid": "ri.Representation.representationType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceRevisionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceRevisionId",
-            "rid": "ri.Representation.sourceRevisionId",
             "status": {
               "type": "active"
             },
@@ -1448,6 +1674,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "wasmModuleRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WasmModuleRef",
+            "rid": "ri.Representation.wasmModuleRef",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Representation",
@@ -1459,7 +1697,7 @@
     "ReviewComment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1472,7 +1710,7 @@
           "cardinality": "ONE",
           "displayName": "revision",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Revision.revision-has-comments.ReviewComment",
+          "linkTypeRid": "ri.Revision.revision-receives-comment.ReviewComment",
           "objectTypeApiName": "Revision",
           "status": "ACTIVE"
         }
@@ -1481,7 +1719,7 @@
         "aliases": [],
         "apiName": "ReviewComment",
         "datasources": [],
-        "description": "An anchored comment attached to a specific revision, forming the review thread for design feedback.",
+        "description": "An anchored comment on a model revision used for design review workflows.",
         "displayName": "Review Comment",
         "icon": {
           "color": "#2D72D2",
@@ -1491,24 +1729,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "anchorPosition": {
+          "anchorCid": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnchorPosition",
-            "rid": "ri.ReviewComment.anchorPosition",
+            "displayName": "AnchorCid",
+            "rid": "ri.ReviewComment.anchorCid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "anchorRevisionId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AnchorRevisionId",
-            "rid": "ri.ReviewComment.anchorRevisionId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReviewComment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1599,12 +1837,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReviewComment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "postedAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "PostedAt",
             "rid": "ri.ReviewComment.postedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReviewComment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1645,7 +1907,7 @@
     "Revision": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1658,7 +1920,7 @@
           "cardinality": "ONE",
           "displayName": "model",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Model.model-has-revisions.Revision",
+          "linkTypeRid": "ri.Model.model-has-revision.Revision",
           "objectTypeApiName": "Model",
           "status": "ACTIVE"
         },
@@ -1666,7 +1928,7 @@
           "apiName": "representations",
           "cardinality": "MANY",
           "displayName": "representations",
-          "linkTypeRid": "ri.Revision.revision-has-representations.Representation",
+          "linkTypeRid": "ri.Revision.revision-produces-representation.Representation",
           "objectTypeApiName": "Representation",
           "status": "ACTIVE"
         },
@@ -1674,7 +1936,7 @@
           "apiName": "comments",
           "cardinality": "MANY",
           "displayName": "comments",
-          "linkTypeRid": "ri.Revision.revision-has-comments.ReviewComment",
+          "linkTypeRid": "ri.Revision.revision-receives-comment.ReviewComment",
           "objectTypeApiName": "ReviewComment",
           "status": "ACTIVE"
         }
@@ -1683,7 +1945,7 @@
         "aliases": [],
         "apiName": "Revision",
         "datasources": [],
-        "description": "A specific revision of a model, forming part of the revision lineage tracked by the registry.",
+        "description": "An immutable point-in-time snapshot of a model with lineage tracking.",
         "displayName": "Revision",
         "icon": {
           "color": "#2D72D2",
@@ -1693,6 +1955,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Revision.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "committedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1753,18 +2027,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "geometryCid": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "GeometryCid",
-            "rid": "ri.Revision.geometryCid",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1777,12 +2039,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isHead": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsHead",
-            "rid": "ri.Revision.isHead",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Revision.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1795,6 +2057,18 @@
             },
             "displayName": "ParentRevisionId",
             "rid": "ri.Revision.parentRevisionId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Revision.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1847,7 +2121,7 @@
     "Workspace": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1859,8 +2133,26 @@
           "apiName": "models",
           "cardinality": "MANY",
           "displayName": "models",
-          "linkTypeRid": "ri.Workspace.workspace-contains-models.Model",
+          "linkTypeRid": "ri.Workspace.workspace-contains-model.Model",
           "objectTypeApiName": "Model",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cad-registry-to-repository-anchor.Workspace",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cad-registry-to-canonical-parent.Workspace",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1868,7 +2160,7 @@
         "aliases": [],
         "apiName": "Workspace",
         "datasources": [],
-        "description": "Top-level grouping container that holds models and their revision lineage.",
+        "description": "Top-level container grouping models and revisions under a single authoring context.",
         "displayName": "Workspace",
         "icon": {
           "color": "#2D72D2",
@@ -1878,6 +2170,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Workspace.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1950,12 +2254,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Workspace.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "ownerDid": {
             "dataType": {
               "type": "string"
             },
             "displayName": "OwnerDid",
             "rid": "ri.Workspace.ownerDid",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Workspace.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2004,54 +2332,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cadRegistryGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "cadRegistryGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.cad-registry-to-repository-anchor.Workspace",
+          "objectTypeApiName": "Workspace",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "cadRegistryDomainItems",
+          "cardinality": "MANY",
+          "displayName": "cadRegistryDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.cad-registry-to-canonical-parent.Workspace",
+          "objectTypeApiName": "Workspace",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiCadRegistry",
-    "description": "Ontology for the browser-CAD registry and appview layer, governing workspace, model, revision, representation, and review-comment lifecycles with CID-referenced geometry.",
+    "description": "Ontology for the browser-CAD registry and appview covering workspace, model, revision, representation, and review-comment lifecycle with CID-referenced geometry.",
     "displayName": "CAD Registry Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cad-registry-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
