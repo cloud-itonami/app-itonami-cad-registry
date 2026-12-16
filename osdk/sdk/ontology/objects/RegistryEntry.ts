@@ -17,35 +17,44 @@ import type {
 
 export namespace RegistryEntry {
   export type PropertyKeys =
-    | 'collectionName'
-    | 'coverageStatus'
+    | 'canonicalTargetId'
+    | 'collectionUri'
+    | 'coverageScore'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'indexedAt'
-    | 'recordCid'
+    | 'isIndexed'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly trackedModels: Model.ObjectSet;
+    readonly model: $SingleLinkAccessor<Model>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CollectionName'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly collectionName: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CoverageStatus'
+     *   display name: 'CollectionUri'
      */
-    readonly coverageStatus: $PropType['string'] | undefined;
+    readonly collectionUri: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CoverageScore'
+     */
+    readonly coverageScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +94,21 @@ export namespace RegistryEntry {
     /**
      *   property status: active
      *
-     *   display name: 'RecordCid'
+     *   display name: 'IsIndexed'
      */
-    readonly recordCid: $PropType['string'] | undefined;
+    readonly isIndexed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +151,7 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
     strictProps: RegistryEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RegistryEntry';
-    description: 'An AT PDS record entry in the registry, tracking coverage and indexing state for models and revisions.';
+    description: 'An index entry in the AT PDS collection that maps a model to its canonical registry record.';
     displayName: 'Registry Entry';
     icon: {
       type: 'blueprint';
@@ -139,13 +160,13 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      trackedModels: $ObjectMetadata.Link<Model, true>;
+      model: $ObjectMetadata.Link<Model, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -154,15 +175,21 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CollectionName'
+       *   display name: 'CanonicalTargetId'
        */
-      collectionName: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CoverageStatus'
+       *   display name: 'CollectionUri'
        */
-      coverageStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      collectionUri: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CoverageScore'
+       */
+      coverageScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +229,21 @@ export interface RegistryEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecordCid'
+       *   display name: 'IsIndexed'
        */
-      recordCid: $PropertyDef<'string', 'nullable', 'single'>;
+      isIndexed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

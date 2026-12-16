@@ -17,23 +17,32 @@ import type {
 
 export namespace Representation {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'generatedAt'
     | 'governanceStatus'
-    | 'isStale'
-    | 'producedAt'
+    | 'isReady'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'representationType'
-    | 'sourceRevisionId'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'wasmModuleRef';
 
   export interface Links {
     readonly revision: $SingleLinkAccessor<Revision>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,33 +70,39 @@ export namespace Representation {
     /**
      *   property status: active
      *
+     *   display name: 'GeneratedAt'
+     */
+    readonly generatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsStale'
+     *   display name: 'IsReady'
      */
-    readonly isStale: $PropType['boolean'] | undefined;
+    readonly isReady: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProducedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly producedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RepresentationType'
      */
     readonly representationType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SourceRevisionId'
-     */
-    readonly sourceRevisionId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -100,6 +115,12 @@ export namespace Representation {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WasmModuleRef'
+     */
+    readonly wasmModuleRef: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -130,7 +151,7 @@ export interface Representation extends $ObjectTypeDefinition {
     strictProps: Representation.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Representation';
-    description: 'A derived visual or analytical representation of a revision, produced by the CAD job pipeline.';
+    description: 'A derived visual or tessellated representation produced from a revision by the CAD job pipeline.';
     displayName: 'Representation';
     icon: {
       type: 'blueprint';
@@ -139,10 +160,10 @@ export interface Representation extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       revision: $ObjectMetadata.Link<Revision, false>;
@@ -151,6 +172,12 @@ export interface Representation extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,33 +205,39 @@ export interface Representation extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GeneratedAt'
+       */
+      generatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsStale'
+       *   display name: 'IsReady'
        */
-      isStale: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isReady: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProducedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      producedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RepresentationType'
        */
       representationType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SourceRevisionId'
-       */
-      sourceRevisionId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,6 +250,12 @@ export interface Representation extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WasmModuleRef'
+       */
+      wasmModuleRef: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.Representation';
     status: 'ACTIVE';

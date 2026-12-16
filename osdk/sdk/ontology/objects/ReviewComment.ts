@@ -17,8 +17,8 @@ import type {
 
 export namespace ReviewComment {
   export type PropertyKeys =
-    | 'anchorPosition'
-    | 'anchorRevisionId'
+    | 'anchorCid'
+    | 'canonicalTargetId'
     | 'commentBody'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,7 +26,9 @@ export namespace ReviewComment {
     | 'executionMode'
     | 'governanceStatus'
     | 'isResolved'
+    | 'ontologyVerificationState'
     | 'postedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -38,15 +40,15 @@ export namespace ReviewComment {
     /**
      *   property status: active
      *
-     *   display name: 'AnchorPosition'
+     *   display name: 'AnchorCid'
      */
-    readonly anchorPosition: $PropType['string'] | undefined;
+    readonly anchorCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AnchorRevisionId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly anchorRevisionId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +94,21 @@ export namespace ReviewComment {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PostedAt'
      */
     readonly postedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface ReviewComment extends $ObjectTypeDefinition {
     strictProps: ReviewComment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ReviewComment';
-    description: 'An anchored comment attached to a specific revision, forming the review thread for design feedback.';
+    description: 'An anchored comment on a model revision used for design review workflows.';
     displayName: 'Review Comment';
     icon: {
       type: 'blueprint';
@@ -146,10 +160,10 @@ export interface ReviewComment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       revision: $ObjectMetadata.Link<Revision, false>;
@@ -161,15 +175,15 @@ export interface ReviewComment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AnchorPosition'
+       *   display name: 'AnchorCid'
        */
-      anchorPosition: $PropertyDef<'string', 'nullable', 'single'>;
+      anchorCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AnchorRevisionId'
+       *   display name: 'CanonicalTargetId'
        */
-      anchorRevisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +229,21 @@ export interface ReviewComment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PostedAt'
        */
       postedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

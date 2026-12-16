@@ -19,15 +19,16 @@ import type {
 
 export namespace Revision {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'committedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'geometryCid'
     | 'governanceStatus'
-    | 'isHead'
+    | 'ontologyVerificationState'
     | 'parentRevisionId'
+    | 'repositoryAnchorId'
     | 'revisionLabel'
     | 'updatedAt'
     | 'validationDigest';
@@ -39,6 +40,12 @@ export namespace Revision {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -72,27 +79,27 @@ export namespace Revision {
     /**
      *   property status: active
      *
-     *   display name: 'GeometryCid'
-     */
-    readonly geometryCid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsHead'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHead: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ParentRevisionId'
      */
     readonly parentRevisionId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +148,7 @@ export interface Revision extends $ObjectTypeDefinition {
     strictProps: Revision.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Revision';
-    description: 'A specific revision of a model, forming part of the revision lineage tracked by the registry.';
+    description: 'An immutable point-in-time snapshot of a model with lineage tracking.';
     displayName: 'Revision';
     icon: {
       type: 'blueprint';
@@ -150,10 +157,10 @@ export interface Revision extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       comments: $ObjectMetadata.Link<ReviewComment, true>;
@@ -164,6 +171,12 @@ export interface Revision extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +210,27 @@ export interface Revision extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeometryCid'
-       */
-      geometryCid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsHead'
+       *   display name: 'OntologyVerificationState'
        */
-      isHead: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ParentRevisionId'
        */
       parentRevisionId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

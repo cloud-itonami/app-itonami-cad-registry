@@ -19,25 +19,41 @@ import type {
 
 export namespace Model {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'cid'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'format'
-    | 'geometryCid'
     | 'governanceStatus'
     | 'isArchived'
     | 'modelName'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly registryEntry: $SingleLinkAccessor<RegistryEntry>;
+    readonly registryEntries: RegistryEntry.ObjectSet;
     readonly revisions: Revision.ObjectSet;
     readonly workspace: $SingleLinkAccessor<Workspace>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Cid'
+     */
+    readonly cid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,12 +87,6 @@ export namespace Model {
     /**
      *   property status: active
      *
-     *   display name: 'GeometryCid'
-     */
-    readonly geometryCid: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
@@ -92,6 +102,24 @@ export namespace Model {
      *   display name: 'ModelName'
      */
     readonly modelName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,7 +162,7 @@ export interface Model extends $ObjectTypeDefinition {
     strictProps: Model.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Model';
-    description: 'A CAD model entity within a workspace, referencing geometry via CID rather than embedding bytes.';
+    description: 'A CAD model entity that aggregates revisions and is referenced by CID rather than raw geometry bytes.';
     displayName: 'Model';
     icon: {
       type: 'blueprint';
@@ -143,13 +171,13 @@ export interface Model extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registryEntry: $ObjectMetadata.Link<RegistryEntry, false>;
+      registryEntries: $ObjectMetadata.Link<RegistryEntry, true>;
       revisions: $ObjectMetadata.Link<Revision, true>;
       workspace: $ObjectMetadata.Link<Workspace, false>;
     };
@@ -157,6 +185,18 @@ export interface Model extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Cid'
+       */
+      cid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,12 +230,6 @@ export interface Model extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GeometryCid'
-       */
-      geometryCid: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
@@ -211,6 +245,24 @@ export interface Model extends $ObjectTypeDefinition {
        *   display name: 'ModelName'
        */
       modelName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

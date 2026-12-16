@@ -1,0 +1,54 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cad-registry
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.cadregistry.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cad-registry")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 7)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "260320-cad-kotodamaapp-design.md")
+    (:md/role :doc)
+    (:md/bytes 15416)
+    (:md/sha256 "32591e2c0a9a4473b6d4e114d50af616e6452cf34ee6b5967e5b8677dc7d1607"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 2302)
+    (:md/sha256 "c986187668876fb4e60fdfcd9d223b580123bc34ec5702c8429b35516cf75a3b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 7068)
+    (:md/sha256 "9768ecfb8acbaef4d761cd8b0cd822dda34d320829de79a1eef58f2eb37f35cd"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/adr/0001-what-this-repo-is-authoritative-for.md")
+    (:md/role :adr)
+    (:md/bytes 7347)
+    (:md/sha256 "413c40327f194e76be6fd29292947c90276463496d1da753031f2d282ed602e5"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 11557)
+    (:md/sha256 "0648cce6d58d75a87cc693e4dac356e0df41574fa644c59a8cfe8f8d177c2967"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 2004)
+    (:md/sha256 "bf517564bd5d747894b82c973ade7da4d43bb511ec2d30cb8c059273112ed78d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/profiles/cad-registry-maint/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 1809)
+    (:md/sha256 "35f1c981bfe00e440f5fc0bbaf4e8523f8e6de70b833ed9416b53960bc59a118"))
+
+)
